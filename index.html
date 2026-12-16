@@ -1,12 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>voila-Bin</title>
-    <link rel="shortcut icon" href="https://img.magnific.com/premium-vector/minimalist-recycle-bin-vector-illustration-white-background_1217597-2123.jpg?semt=ais_hybrid&w=740&q=80" type="image/x-icon">
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Voila-Bin</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f6f4;
+        color: #333;
+    }
+
+    header {
+        background: #26734d;
+        color: white;
+        padding: 20px 8%;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        margin-top: 5px;
+    }
+
+    .container {
+        width: 85%;
+        margin: 30px auto;
+    }
+
+    .add-task, .section {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        margin-bottom: 18px;
+        font-size: 21px;
+    }
+
+    .task-input {
+        display: flex;
+        gap: 10px;
+    }
+
+    input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .add-btn {
+        background: #26734d;
+        color: white;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .task {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 7px;
+        margin-bottom: 12px;
+    }
+
+    .task p {
+        color: #888;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .delete-btn {
+        background: #ffe8e8;
+        color: #d33;
+    }
+
+    .trash-task {
+        padding: 15px;
+        background: #f8f8f8;
+        border-radius: 7px;
+        margin-bottom: 12px;
+    }
+
+    .trash-task h3 {
+        color: #888;
+        text-decoration: line-through;
+        font-size: 15px;
+    }
+
+    .trash-task p {
+        color: #aaa;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #aaa;
+        padding: 15px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+    }
+
+    @media (max-width: 700px) {
+        .container {
+            width: 92%;
+        }
+
+        .dashboard {
+            grid-template-columns: 1fr;
+        }
+
+        .task-input {
+            flex-direction: column;
+        }
+    }
+</style>
 </head>
+
 <body>
-    
-</body>
-</html>
+
+
+<header>
+    <h1>Voila-Bin ♻️</h1>
+    <p>Your simple personal task manager</p>
+</header>
+
+<div class="container">
+
+    <div class="add-task">
+        <h2>➕ Add a Task</h2>
+
+        <form class="task-input">
+            <input type="text" placeholder="Enter your task..." required>
+            <button class="add-btn" type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- Active Tasks -->
+
+        <section class="section">
+            <h2>📋 My Tasks</h2>
+
+            <div class="task">
+                <div>
+                    <h3>Complete HTML Project</h3>
+                    <p>Added today</p>
+                </div>
+                <button class="delete-btn">Delete</button>
+            </div>
+
+            <div class="task">
+                <div>
+                    <h3>Learn CSS</h3>
+                    <p>Added today</p>
+                </div>
+                <button class="delete-btn">Delete</button>
+            </div>
+
+            <div class="task">
+                <div>
+                    <h3>Prepare Documentation</h3>
+                    <p>Added yesterday</p>
+                </div>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </section>
+
+        <!-- Trash Stack -->
+
+        <section class="section">
+            <h2>🗑️ Trash Stack</h2>
+
+            <div class="trash-task">
+                <h3>Old Assignment</h3>
+                <p>Deleted recently</p>
+            </div>
+
+            <div class="trash-task">
+                <h3>Unused Project Idea</h3>
+                <p>Deleted yesterday</p>
+            </div>
+
+            <div class="empty">
+                ♻️<br>
+                Deleted tasks appear here.
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Voila-Bin | Keep your tasks organized.
+</footer>
+</body> </html>
