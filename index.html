@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Voila-Bin | Suresh Edition</title>
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
+<title>Voila-Bin | Suresh Edition</title>
 
 <style>
+
     * {
         margin: 0;
         padding: 0;
@@ -14,47 +17,111 @@
     body {
         background: #111827;
         color: white;
+        overflow-x: hidden;
+    }
+
+    /* Background Animation */
+
+    .circle {
+        position: fixed;
+        width: 180px;
+        height: 180px;
+        background: #7c3aed;
+        opacity: 0.12;
+        border-radius: 50%;
+        filter: blur(5px);
+        z-index: -1;
+        animation: float 6s infinite alternate;
+    }
+
+    .circle.one {
+        top: 20%;
+        left: 5%;
+    }
+
+    .circle.two {
+        bottom: 10%;
+        right: 5%;
+        background: #a78bfa;
+        animation-delay: 2s;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(-40px);
+        }
     }
 
     /* Header */
 
     header {
         background: linear-gradient(120deg, #312e81, #7c3aed);
-        padding: 25px 8%;
+        padding: 22px 8%;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
     header h1 {
-        font-size: 30px;
-        animation: slide 1s ease;
+        font-size: 29px;
     }
 
     header span {
         color: #c4b5fd;
     }
 
-    header p {
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
         color: #ddd6fe;
-        font-size: 14px;
+    }
+
+    .login-btn {
+        background: white;
+        color: #6d28d9;
+        padding: 10px 22px;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .login-btn:hover {
+        background: #c4b5fd;
+        transform: scale(1.1);
     }
 
     /* Main Container */
 
     .container {
         width: 85%;
-        margin: 40px auto;
+        margin: 45px auto;
     }
 
     .welcome {
         margin-bottom: 30px;
-        animation: fade 1.2s ease;
+        animation: slide 1s ease;
     }
 
     .welcome h2 {
-        font-size: 30px;
-        margin-bottom: 10px;
+        font-size: 34px;
+        margin-bottom: 12px;
+    }
+
+    .welcome h2 span {
+        color: #a78bfa;
     }
 
     .welcome p {
@@ -69,11 +136,17 @@
         border-radius: 12px;
         margin-bottom: 25px;
         border: 1px solid #374151;
+        transition: 0.3s;
     }
 
-    .add-task h2, .section h2 {
-        margin-bottom: 20px;
+    .add-task:hover, .section:hover {
+        border-color: #8b5cf6;
+        box-shadow: 0 5px 25px rgba(124, 58, 237, 0.15);
+    }
+
+    h2 {
         color: #c4b5fd;
+        margin-bottom: 20px;
     }
 
     .task-input {
@@ -104,13 +177,13 @@
     }
 
     .add-btn {
-        background: #7c3aed;
+        background: linear-gradient(120deg, #7c3aed, #a78bfa);
         color: white;
     }
 
     .add-btn:hover {
-        background: #6d28d9;
-        transform: scale(1.05);
+        transform: scale(1.06);
+        box-shadow: 0 5px 15px #7c3aed66;
     }
 
     /* Dashboard */
@@ -123,14 +196,20 @@
 
     .task {
         background: #283548;
-        padding: 17px;
+        padding: 18px;
         border-radius: 8px;
-        margin-bottom: 13px;
+        margin-bottom: 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-left: 4px solid #8b5cf6;
+        transition: 0.3s;
         animation: slide 0.8s ease;
+    }
+
+    .task:hover {
+        transform: translateX(8px);
+        background: #374151;
     }
 
     .task p {
@@ -146,7 +225,7 @@
 
     .delete-btn:hover {
         background: #dc2626;
-        transform: scale(1.05);
+        transform: scale(1.08);
     }
 
     /* Trash */
@@ -157,7 +236,12 @@
         border-radius: 8px;
         margin-bottom: 13px;
         border-left: 4px solid #f59e0b;
-        animation: fade 1s ease;
+        transition: 0.3s;
+    }
+
+    .trash-task:hover {
+        transform: translateX(7px);
+        background: #374151;
     }
 
     .trash-task h3 {
@@ -191,12 +275,12 @@
         color: #a78bfa;
     }
 
-    /* Animations */
+    /* Page Animation */
 
     @keyframes slide {
         from {
             opacity: 0;
-            transform: translateY(25px);
+            transform: translateY(30px);
         }
 
         to {
@@ -205,19 +289,10 @@
         }
     }
 
-    @keyframes fade {
-        from {
-            opacity: 0;
-        }
-
-        to {
-            opacity: 1;
-        }
-    }
-
     /* Responsive */
 
     @media (max-width: 700px) {
+
         .container {
             width: 92%;
         }
@@ -230,8 +305,24 @@
             flex-direction: column;
         }
 
-        header p {
+        header {
+            padding: 18px 5%;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        nav {
+            gap: 10px;
+        }
+
+        nav a:first-child {
             display: none;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
         }
     }
 
@@ -241,36 +332,68 @@
 <body>
 
 
+<!-- Animated Background -->
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
 <!-- Header -->
 
 <header>
+
     <h1>Voila<span>-Bin.</span></h1>
-    <p>Suresh's Edition | Task Manager</p>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#" class="login-btn">Login</a>
+    </nav>
+
 </header>
+
 
 <div class="container">
 
     <!-- Welcome -->
 
     <div class="welcome">
-        <h2>Welcome, Suresh! 👋</h2>
-        <p>Stay productive. Manage your tasks. Keep things organized.</p>
+
+        <h2>Welcome, <span>Suresh!</span> 👋</h2>
+
+        <p>
+            Stay productive. Manage your tasks. Keep things organized.
+        </p>
+
     </div>
+
 
     <!-- Add Task -->
 
     <div class="add-task">
+
         <h2>＋ Create New Task</h2>
 
         <form class="task-input">
-            <input type="text" placeholder="Enter your task..." required>
-            <button type="submit" class="add-btn">Add Task +</button>
+
+            <input
+                type="text"
+                placeholder="Enter your task..."
+                required
+            >
+
+            <button type="submit" class="add-btn">
+                Add Task +
+            </button>
+
         </form>
+
     </div>
+
 
     <!-- Dashboard -->
 
     <div class="dashboard">
+
 
         <!-- Active Tasks -->
 
@@ -279,33 +402,48 @@
             <h2>📋 Active Tasks</h2>
 
             <div class="task">
+
                 <div>
                     <h3>Complete Git Practice</h3>
                     <p>Added today</p>
                 </div>
 
-                <button class="delete-btn">Delete</button>
+                <button class="delete-btn">
+                    Delete
+                </button>
+
             </div>
 
+
             <div class="task">
+
                 <div>
                     <h3>Learn CSS Animations</h3>
                     <p>Added today</p>
                 </div>
 
-                <button class="delete-btn">Delete</button>
+                <button class="delete-btn">
+                    Delete
+                </button>
+
             </div>
 
+
             <div class="task">
+
                 <div>
                     <h3>Build Voila-Bin Website</h3>
                     <p>Added yesterday</p>
                 </div>
 
-                <button class="delete-btn">Delete</button>
+                <button class="delete-btn">
+                    Delete
+                </button>
+
             </div>
 
         </section>
+
 
         <!-- Trash Stack -->
 
@@ -314,18 +452,26 @@
             <h2>🗑️ Trash Stack</h2>
 
             <div class="trash-task">
+
                 <h3>Old HTML Assignment</h3>
                 <p>Deleted recently</p>
+
             </div>
+
 
             <div class="trash-task">
+
                 <h3>Unused CSS Design</h3>
                 <p>Deleted yesterday</p>
+
             </div>
 
+
             <div class="empty">
+
                 ♻️<br><br>
                 Your trash stack is ready!
+
             </div>
 
         </section>
@@ -334,10 +480,13 @@
 
 </div>
 
+
 <!-- Footer -->
 
 <footer>
+
     © 2026 <span>Voila-Bin</span> | Designed by Suresh
+
 </footer>
 </body> </html>
 
