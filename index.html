@@ -1,12 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>voila-Bin</title>
-    <link rel="shortcut icon" href="https://img.magnific.com/premium-vector/minimalist-recycle-bin-vector-illustration-white-background_1217597-2123.jpg?semt=ais_hybrid&w=740&q=80" type="image/x-icon">
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Voila-Bin | Suresh Edition</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #111827;
+        color: white;
+    }
+
+    /* Header */
+
+    header {
+        background: linear-gradient(120deg, #312e81, #7c3aed);
+        padding: 25px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 30px;
+        animation: slide 1s ease;
+    }
+
+    header span {
+        color: #c4b5fd;
+    }
+
+    header p {
+        color: #ddd6fe;
+        font-size: 14px;
+    }
+
+    /* Main Container */
+
+    .container {
+        width: 85%;
+        margin: 40px auto;
+    }
+
+    .welcome {
+        margin-bottom: 30px;
+        animation: fade 1.2s ease;
+    }
+
+    .welcome h2 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .welcome p {
+        color: #9ca3af;
+    }
+
+    /* Add Task */
+
+    .add-task, .section {
+        background: #1f2937;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        border: 1px solid #374151;
+    }
+
+    .add-task h2, .section h2 {
+        margin-bottom: 20px;
+        color: #c4b5fd;
+    }
+
+    .task-input {
+        display: flex;
+        gap: 12px;
+    }
+
+    input {
+        flex: 1;
+        padding: 14px;
+        border: 1px solid #4b5563;
+        background: #111827;
+        color: white;
+        border-radius: 7px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #a78bfa;
+    }
+
+    button {
+        padding: 13px 20px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .add-btn {
+        background: #7c3aed;
+        color: white;
+    }
+
+    .add-btn:hover {
+        background: #6d28d9;
+        transform: scale(1.05);
+    }
+
+    /* Dashboard */
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .task {
+        background: #283548;
+        padding: 17px;
+        border-radius: 8px;
+        margin-bottom: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 4px solid #8b5cf6;
+        animation: slide 0.8s ease;
+    }
+
+    .task p {
+        color: #9ca3af;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .delete-btn {
+        background: #7f1d1d;
+        color: #fecaca;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+        transform: scale(1.05);
+    }
+
+    /* Trash */
+
+    .trash-task {
+        background: #283548;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 13px;
+        border-left: 4px solid #f59e0b;
+        animation: fade 1s ease;
+    }
+
+    .trash-task h3 {
+        color: #9ca3af;
+        text-decoration: line-through;
+        font-size: 15px;
+    }
+
+    .trash-task p {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #9ca3af;
+        padding: 20px;
+    }
+
+    /* Footer */
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #9ca3af;
+        border-top: 1px solid #374151;
+    }
+
+    footer span {
+        color: #a78bfa;
+    }
+
+    /* Animations */
+
+    @keyframes slide {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fade {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 700px) {
+        .container {
+            width: 92%;
+        }
+
+        .dashboard {
+            grid-template-columns: 1fr;
+        }
+
+        .task-input {
+            flex-direction: column;
+        }
+
+        header p {
+            display: none;
+        }
+    }
+
+</style>
 </head>
+
 <body>
-    
-</body>
-</html>
+
+
+<!-- Header -->
+
+<header>
+    <h1>Voila<span>-Bin.</span></h1>
+    <p>Suresh's Edition | Task Manager</p>
+</header>
+
+<div class="container">
+
+    <!-- Welcome -->
+
+    <div class="welcome">
+        <h2>Welcome, Suresh! 👋</h2>
+        <p>Stay productive. Manage your tasks. Keep things organized.</p>
+    </div>
+
+    <!-- Add Task -->
+
+    <div class="add-task">
+        <h2>＋ Create New Task</h2>
+
+        <form class="task-input">
+            <input type="text" placeholder="Enter your task..." required>
+            <button type="submit" class="add-btn">Add Task +</button>
+        </form>
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <!-- Active Tasks -->
+
+        <section class="section">
+
+            <h2>📋 Active Tasks</h2>
+
+            <div class="task">
+                <div>
+                    <h3>Complete Git Practice</h3>
+                    <p>Added today</p>
+                </div>
+
+                <button class="delete-btn">Delete</button>
+            </div>
+
+            <div class="task">
+                <div>
+                    <h3>Learn CSS Animations</h3>
+                    <p>Added today</p>
+                </div>
+
+                <button class="delete-btn">Delete</button>
+            </div>
+
+            <div class="task">
+                <div>
+                    <h3>Build Voila-Bin Website</h3>
+                    <p>Added yesterday</p>
+                </div>
+
+                <button class="delete-btn">Delete</button>
+            </div>
+
+        </section>
+
+        <!-- Trash Stack -->
+
+        <section class="section">
+
+            <h2>🗑️ Trash Stack</h2>
+
+            <div class="trash-task">
+                <h3>Old HTML Assignment</h3>
+                <p>Deleted recently</p>
+            </div>
+
+            <div class="trash-task">
+                <h3>Unused CSS Design</h3>
+                <p>Deleted yesterday</p>
+            </div>
+
+            <div class="empty">
+                ♻️<br><br>
+                Your trash stack is ready!
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+    © 2026 <span>Voila-Bin</span> | Designed by Suresh
+</footer>
+</body> </html>
+
